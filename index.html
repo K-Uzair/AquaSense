@@ -3187,7 +3187,7 @@ renderArch(); renderArchDetail();
   $("data-table").innerHTML = `<thead><tr><th>Source</th><th>Modality</th><th>Variables</th><th>Native rate</th><th>Available after</th><th>Access</th></tr></thead><tbody>${DATA_ROWS.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
   $("sw-grid").innerHTML = SW_STACK.map(s => `<div class="comp-card"><h3><span>${s.name}</span><span class="tag">${s.cat}</span></h3><p>${s.role}</p><p class="why">${s.why}</p></div>`).join("");
   $("repo-tree").innerHTML = REPO_TREE; $("decisions").innerHTML = DECISIONS.map(d => `<li style="margin:6px 0">${d}</li>`).join("");
-  $("model-params-note").textContent = "Schematic supplied by the team. The 3D view is an illustrative model of the same schematic: gold pulses show the direction of data flow, and the LCD text mirrors the virtual buoy simulation. It is not a measurement of a physical circuit.";
+  $("model-params-note").textContent = "Schematic supplied by the team. The 3D view is an illustrative model of the same schematic plus three more sensors that the 2D drawing does not show (pH, temperature and slope/tilt): gold pulses show the direction of data flow, and the LCD text mirrors the virtual buoy simulation. It is not a measurement of a physical circuit.";
   $("run-cmds").innerHTML = RUN_CMDS.map((c, i) => `<div class="note" style="margin:8px 0 2px">${c[0]}</div><div class="cmd"><code>${c[1]}</code><button type="button" data-copy="${i}">Copy</button></div>`).join("");
   $("run-cmds").querySelectorAll("[data-copy]").forEach(b => b.onclick = () => { const txt = RUN_CMDS[+b.dataset.copy][1]; if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {}); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1200); });
 })();
@@ -3462,6 +3462,27 @@ requestAnimationFrame(loop);
       cyl(.085, 1.05, M("#cfd6e0", { metalness: .7, roughness: .25 }), bx, .27, bz - .5, "z"); add(new THREE.SphereGeometry(.1, 16, 12), M("#2a6fd0", { roughness: .3 }), bx, .27, bz + .02);
       cyl(.12, .1, M("#2a6fd0"), PXZ(256, 546)[0], .22, PXZ(256, 546)[1]); cyl(.06, .08, M("#2a6fd0"), PXZ(235, 534)[0], .22, PXZ(235, 534)[1]);
       label("Dissolved Oxygen (DO)", "Sensor", 246, 462); }
+    /* pH sensor (glass electrode on an analog interface board) */
+    { const r = R4(60, 690, 220, 770); feet(r, .1);
+      board(r, "#0f5c8a", .1, .08, stamp(512, 256, [["pH", "700 72px monospace", 112], ["analog meter board", "400 26px monospace", 160]], "#0f5c8a", "#e4f2ff"));
+      cyl(.1, .24, M("#c9ced6", { metalness: .9, roughness: .25 }), r.x + .42, .3, r.z, "x"); box(.3, .2, .3, M("#14161a"), r.x - .4, .28, r.z + .1);
+      const px0 = PXZ(100, 0)[0], pz0 = PXZ(0, 690)[1];
+      cyl(.07, .6, M("#dbe9f2", { transparent: true, opacity: .8, roughness: .1 }), px0, .13, pz0 - .3, "z"); cyl(.09, .2, M("#14161a"), px0, .13, pz0 + .02, "z");
+      add(new THREE.SphereGeometry(.105, 16, 12), M("#6fd3a6", { transparent: true, opacity: .85, roughness: .15 }), px0, .13, pz0 - .62); }
+    /* temperature sensor (waterproof DS18B20 probe on a 1-Wire breakout) */
+    { const r = R4(260, 690, 420, 770); feet(r, .1);
+      board(r, "#1f6f43", .1, .08, stamp(512, 256, [["TEMP", "700 64px monospace", 106], ["DS18B20 · 1-Wire", "400 28px monospace", 156]], "#1f6f43", "#e8ffe9"));
+      box(.5, .2, .16, M("#14161a"), r.x, .28, r.z + .28); box(.16, .1, .3, M("#c9a96b"), r.x - .4, .24, r.z - .05);
+      const px0 = PXZ(290, 0)[0], pz0 = PXZ(0, 690)[1];
+      cyl(.055, .55, M("#c4c9d1", { metalness: .9, roughness: .25 }), px0, .12, pz0 - .3, "z"); add(new THREE.SphereGeometry(.055, 14, 10), M("#c4c9d1", { metalness: .9, roughness: .25 }), px0, .12, pz0 - .58);
+      cyl(.03, .3, M("#14161a"), px0, .12, pz0 + .1, "z"); }
+    /* slope (tilt) sensor: MPU6050 on I2C, with a plate that rocks to show the measured slope */
+    let tiltPlate; { const r = R4(480, 700, 600, 770); feet(r, .1);
+      board(r, "#2d4ba0", .1, .08, stamp(384, 256, [["SLOPE", "700 54px monospace", 98], ["MPU6050 · I2C", "400 30px monospace", 148]], "#2d4ba0", "#e6ecff"));
+      box(.3, .1, .3, M("#101216"), r.x, .23, r.z + .12); box(.8, .2, .12, M("#14161a"), r.x, .28, r.z - r.d / 2 + .1); cyl(.03, .26, M("#c4c9d1", { metalness: .8 }), r.x, .31, r.z - .05);
+      tiltPlate = new THREE.Group(); tiltPlate.position.set(r.x, .5, r.z - .05); root.add(tiltPlate);
+      box(.78, .04, .5, M("#e3b664", { metalness: .4, roughness: .35 }), 0, 0, 0, tiltPlate); add(new THREE.ConeGeometry(.07, .2, 12), M("#d9534f"), 0, .05, -.18, tiltPlate).rotation.x = -Math.PI / 2; }
+
     /* Arduino Uno */
     { const r = R4(572, 282, 872, 512); feet(r, .1);
       board(r, "#00828f", .1, .08, tex(768, 590, (g, w, h) => { g.fillStyle = "#00828f"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.strokeRect(14, 14, w - 28, h - 28); g.fillStyle = "#e9f6f7"; g.font = "700 74px system-ui"; g.fillText("ARDUINO", 120, 490); g.font = "700 46px system-ui"; g.fillText("UNO", 560, 490); g.font = "700 30px monospace"; g.fillText("ATmega328P", 232, 330); }));
@@ -3471,7 +3492,7 @@ requestAnimationFrame(loop);
       const hdr = (x0, y0, x1, y1) => { const q = R4(x0, y0, x1, y1); box(q.w, .22, q.d, M("#14161a"), q.x, T + .11, q.z); };
       hdr(645, 283, 855, 296); hdr(718, 475, 855, 488); hdr(860, 365, 880, 410); hdr(860, 452, 880, 492);
       cyl(.07, .1, M("#d9534f"), PXZ(598, 436)[0], T + .05, PXZ(0, 436)[1]); cyl(.09, .18, M("#2b2f38"), PXZ(645, 478)[0], T + .09, PXZ(0, 478)[1]);
-      label("Arduino Uno", "ATmega328P", 800, 548); }
+      label("Arduino Uno", "ATmega328P", 470, 238); }
     /* LCD (I2C) -- shows live readings from the virtual buoy simulation */
     let lcdCtx, lcdTex; { const r = R4(567, 68, 897, 178); feet(r, .1);
       board(r, "#0a5a34", .1, .1, null); box(r.w - .2, .09, r.d - .22, M("#0d0f12"), r.x, .245, r.z);
@@ -3512,13 +3533,15 @@ requestAnimationFrame(loop);
     /* USB */
     { const [x, z0] = PXZ(697, 512), z1 = PXZ(0, 625)[1]; cyl(.1, z1 - z0, M("#23262c", { roughness: .8 }), x, .22, (z0 + z1) / 2, "z");
       const b = R4(672, 625, 732, 705); box(b.w, .3, b.d, M("#14161a"), b.x, .25, b.z); const m = R4(678, 705, 726, 740); box(m.w, .18, m.d, M("#c4c9d1", { metalness: .9, roughness: .25 }), m.x, .25, m.z);
-      label("USB (Connection)", null, 520, 690); }
+      label("USB (Connection)", null, 545, 640); }
     /* cloud server */
     const cloud = new THREE.Group(); { const [cx, cz] = PXZ(1170, 800); cloud.position.set(cx, .9, cz); cloud.scale.setScalar(.82); root.add(cloud);
       const cm = new THREE.MeshStandardMaterial({ color: col("#f1f5fb"), roughness: .9, emissive: col("#5d7ea6"), emissiveIntensity: .25 });
       [[0, 0, 0, .78], [-.95, -.2, .05, .55], [.95, -.2, 0, .6], [.3, .35, -.1, .55], [-.45, .25, 0, .5], [-1.55, -.35, 0, .38], [1.55, -.35, 0, .4]].forEach(([x, y, z, s]) => { const m = add(new THREE.SphereGeometry(s, 24, 18), cm, x, y, z, cloud); m.scale.y = .85; m.castShadow = false; });
       const sh = new THREE.Mesh(new THREE.CircleGeometry(1.25, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .16, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(cx, .01, cz); root.add(sh);
-      label("Cloud Server", "Data Analytics & Forecasting", 1170, 880, .6); }
+      label("Cloud Server", "Data Analytics & Forecasting", 1170, 920, .6); }
+
+    label("pH Sensor", "glass electrode", 130, 897); label("Temperature Sensor", "DS18B20 probe", 375, 897); label("Slope (Tilt) Sensor", "MPU6050 · I2C", 620, 897);
 
     /* ---- wires: orthogonal bundles from the schematic, rounded corners ---- */
     const wireGroup = new THREE.Group(); root.add(wireGroup);
@@ -3557,6 +3580,9 @@ requestAnimationFrame(loop);
     bundle([[1592, 135], [1592, 147], [1137, 147], [1137, 283]], 1, 0, .27, .2, ["#d9534f"], { r: .045 });   // power supply -> relay
     bundle([[1300, 330], [1432, 330], [1432, 290], [1556, 290]], 2, 14, .3, .1, ["#d9534f", "#2b2f38"]);     // relay -> pump
     bundle([[1300, 345], [1442, 345], [1442, 400], [1556, 400]], 2, 14, .3, .1, ["#d9534f", "#2b2f38"]);     // relay -> valve
+    bundle([[140, 770], [140, 860], [840, 860], [840, 488]], 3, 12, .26, .3, ["#e3b664", "#d9534f", "#2b2f38"], { pulse: true });     // pH -> Arduino (analog)
+    bundle([[340, 770], [340, 830], [805, 830], [805, 488]], 3, 12, .26, .3, ["#4caf50", "#d9534f", "#2b2f38"], { pulse: true });     // temperature -> Arduino (1-Wire)
+    bundle([[540, 770], [540, 800], [765, 800], [765, 488]], 4, 12, .26, .3, ["#3a7bd5", "#e3b664", "#d9534f", "#2b2f38"], { pulse: true }); // slope -> Arduino (I2C)
     /* wireless hop to the cloud (dashed) */
     const [wx, wz0] = PXZ(1158, 643), wz1 = PXZ(0, 745)[1], wp = [new THREE.Vector3(wx, .3, wz0), new THREE.Vector3(wx + .1, .85, wz1 - .25)];
     { const lg = new THREE.BufferGeometry().setFromPoints(wp), ln = new THREE.Line(lg, new THREE.LineDashedMaterial({ color: col("#e3b664"), dashSize: .14, gapSize: .1 })); ln.computeLineDistances(); wireGroup.add(ln);
@@ -3599,6 +3625,7 @@ requestAnimationFrame(loop);
       const sp = Math.sin(cur.ph); camera.position.set(Math.sin(cur.th) * sp * cur.r, Math.cos(cur.ph) * cur.r, Math.cos(cur.th) * sp * cur.r + .1); camera.lookAt(0, .1, .1);
       wavers.forEach(w => { const a = w.m.geometry.attributes.position; for(let i = 0; i < a.count; i++){ const x = w.base[i * 3], z = w.base[i * 3 + 2]; a.setY(i, Math.sin(x * 5 + t * 2.2) * .018 + Math.sin(z * 6 + t * 1.7) * .014); } a.needsUpdate = true; });
       cloud.position.y = .9 + Math.sin(t * 1.2) * .05;
+      tiltPlate.rotation.x = Math.sin(t * .9) * .2; tiltPlate.rotation.z = Math.sin(t * .6 + 1) * .16;
       blinkers.forEach(b => { b.material.emissiveIntensity = .2 + (Math.sin(t * 4) > 0 ? 1.2 : 0); });
       waves.forEach((s, i) => { const ph = ((t * .7 + i / 3) % 1); s.scale.setScalar(.35 + ph * .8); s.material.opacity = (1 - ph) * .9; });
       pulses.forEach(p => { p.mesh.visible = flowOn; if(!flowOn) return; p.t = (p.t + dt * p.v) % 1; const q = p.curve.getPointAt(p.rev ? 1 - p.t : p.t); p.mesh.position.set(q.x, q.y + .02, q.z); });
