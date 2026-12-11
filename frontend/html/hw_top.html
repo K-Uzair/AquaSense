@@ -1,0 +1,101 @@
+  <!-- ==================== PAGE 2: HARDWARE & READINGS ==================== -->
+  <section id="page-hw" class="page-panel" aria-label="Hardware and Readings page">
+    <div class="hw-layout">
+      <div class="card" style="margin-top:0">
+        <div class="bar" style="justify-content:space-between;margin-bottom:8px">
+          <div>
+            <h2>Virtual Buoy Sensor Node (3D) <span class="pill sim">Simulated</span></h2>
+            <p class="note" style="margin:0">Drag to orbit · Scroll/pinch to zoom · Right-drag/Shift+drag to pan · Click any part</p>
+          </div>
+          <div class="bar">
+            <button id="hw-explode" type="button">Exploded view</button>
+            <button id="hw-quality" type="button" class="on" title="Toggle shadows and reflections">Graphics: High</button>
+            <button id="hw-play" class="on" type="button">Pause</button>
+          </div>
+        </div>
+
+        <div class="viewport-wrap" id="hw-viewport">
+          <div id="hw-canvas-host" aria-label="Interactive 3D hardware simulation of ESP32 buoy node, probes, solar power, and satellite"></div>
+          <div class="hud-top">
+            <div class="hud-chip" id="hw-hud-status">Simulated · Initializing 3D...</div>
+            <div class="hud-chip" id="hw-hud-sat">Satellite: —</div>
+          </div>
+          <div class="hud-bottom">
+            <div class="bar" style="gap:5px">
+              <button class="hud-btn" data-cam="overview" type="button">Overview</button>
+              <button class="hud-btn" data-cam="electronics" type="button">Electronics</button>
+              <button class="hud-btn" data-cam="probes" type="button">Underwater</button>
+              <button class="hud-btn" data-cam="mooring" type="button">Mooring</button>
+              <button class="hud-btn" data-cam="satellite" type="button">Satellite</button>
+            </div>
+            <div class="bar" style="gap:5px">
+              <button class="hud-btn warnb" id="hw-storm" type="button">Inject storm</button>
+              <div class="hud-chip" id="hw-hud-batt">Batt: — · Solar: —</div>
+            </div>
+          </div>
+        </div>
+        <div class="hw-legend"><span>● gold pulse = packet leaving the sensor</span><span>● red = QC-masked reading</span><span>▲ cone = Sentinel-2 swath (red when blocked)</span><span>☀ sun follows simulated time of day</span></div>
+
+        <div class="parts-bar" id="hw-parts-list" aria-label="Keyboard-accessible hardware parts list"></div>
+
+        <div class="hw-controls">
+          <div class="ctrl-item">
+            <div class="row"><label for="hw-turb">Simulated river turbidity</label><strong id="hw-turb-v">12 FNU</strong></div>
+            <input id="hw-turb" type="range" min="2" max="60" step="1" value="12" style="width:100%">
+          </div>
+          <div class="ctrl-item">
+            <div class="row"><label for="hw-cloud">Cloud cover (blocks satellite)</label><strong id="hw-cloud-v">40%</strong></div>
+            <input id="hw-cloud" type="range" min="0" max="100" step="1" value="40" style="width:100%">
+          </div>
+          <div class="ctrl-item">
+            <div class="row"><label for="hw-mean">Mean sampling gap</label><strong id="hw-mean-v">2 h</strong></div>
+            <input id="hw-mean" type="range" min="0.5" max="6" step="0.5" value="2" style="width:100%">
+          </div>
+          <div class="ctrl-item">
+            <div class="row"><span>Simulation controls</span><span id="hw-clock" class="note"></span></div>
+            <div class="bar" style="gap:6px">
+              <button id="hw-fault" class="warn" type="button">Break the probe</button>
+              <button id="hw-sleep" type="button">Duty: Active</button>
+              <select id="hw-spd" aria-label="Simulation speed">
+                <option value="1">1 h/s</option>
+                <option value="6" selected>6 h/s</option>
+                <option value="24">24 h/s</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="hw-qc-banner" class="note" style="margin-top:8px">Probe working normally.</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card" style="margin-top:0" aria-label="Selected component details">
+          <div class="bar" style="justify-content:space-between">
+            <h2 id="part-title">ESP32 DevKit V1</h2>
+            <span class="pill sim">Virtual part</span>
+          </div>
+          <p id="part-role" class="note"></p>
+          <table class="kv-table" id="part-specs"></table>
+        </div>
+
+        <div class="card" style="margin-top:0" aria-label="Serial monitor">
+          <div class="bar" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">Serial Monitor <span class="pill sim">Simulated</span></h2>
+            <span class="note mono">115200 baud</span>
+          </div>
+          <div id="serial-box" class="serial-box mono" aria-live="off"></div>
+        </div>
+
+        <div class="card" style="margin-top:0" aria-label="ESP32 Firmware">
+          <div class="bar" style="justify-content:space-between;margin-bottom:6px">
+            <h2 style="margin:0">ESP32 Firmware</h2>
+            <div class="bar" style="gap:4px">
+              <button id="fw-cpp" class="on" type="button" style="padding:3px 9px;font-size:.8rem">Arduino C++</button>
+              <button id="fw-py" type="button" style="padding:3px 9px;font-size:.8rem">MicroPython</button>
+            </div>
+          </div>
+          <div id="fw-box" class="fw-box mono"></div>
+        </div>
+      </div>
+    </div>
+

@@ -1,0 +1,65 @@
+
+    <!-- Live Multi-Rate Timeline (synced directly with Hardware above via Sim/S) -->
+    <section class="card" aria-label="Multi-Rate Timeline">
+      <div class="bar" style="justify-content:space-between">
+        <div>
+          <h2 style="margin:0">Live Multi-Rate Event Timeline <span class="pill sim">Simulated</span></h2>
+          <p class="note" style="margin:2px 0 0">Hover points for details · Drag horizontally to zoom time window · Export live tokens as CSV</p>
+        </div>
+        <div class="bar">
+          <button id="play" class="on" type="button">Pause</button>
+          <label>Speed <select id="spd"><option value="1">1 h/s</option><option value="6" selected>6 h/s</option><option value="24">1 d/s</option></select></label>
+          <button id="skip" type="button">Skip 5 days</button>
+          <button id="zoom-reset" type="button" style="display:none">Reset zoom</button>
+          <button id="export-csv" type="button">Export CSV</button>
+          <span id="clock" class="note"></span>
+        </div>
+      </div>
+
+      <div class="scroll" style="margin-top:8px">
+        <canvas id="cv" role="img" aria-label="Timeline of simulated sensor readings, satellite passes and land-use layer with forecast band"></canvas>
+      </div>
+
+      <div class="legend-bar" id="tl-legends" aria-label="Timeline layer toggles">
+        <button class="leg-btn" data-layer="iot" type="button"><span style="color:var(--iot)">●</span> Sensor reading</button>
+        <button class="leg-btn" data-layer="masked" type="button"><span style="color:var(--bad)">✕</span> QC masked</button>
+        <button class="leg-btn" data-layer="sat" type="button"><span style="color:var(--sat)">◆ / ○</span> Satellite pass (clear / cloudy)</button>
+        <button class="leg-btn" data-layer="lu" type="button"><span style="color:var(--lu)">▬</span> Land-use product</button>
+        <button class="leg-btn" data-layer="fc" type="button"><span style="color:var(--iot)">---</span> Toy 24h forecast</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-label="Live sensor readings">
+        <h2>Virtual Sensor Readings <span class="pill sim">Simulated</span></h2>
+        <div class="node">
+          <svg width="74" height="94" viewBox="0 0 84 104" aria-hidden="true"><line x1="42" y1="4" x2="42" y2="26" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="4" r="4" fill="var(--gold)"/><rect x="26" y="26" width="32" height="30" rx="6" fill="var(--gold)"/><path d="M12 56h60l-8 20H20z" fill="var(--mut)"/><path d="M0 80q10-8 21 0t21 0 21 0 21 0v24H0z" fill="var(--gold)" opacity=".28"/></svg>
+          <div style="flex:1"><p><span id="led" class="led"></span><span id="pkt">Waiting for first packet</span></p>
+          <table class="rd-tbl" id="rd"></table></div>
+        </div>
+        <div class="bar" style="margin-top:10px">
+          <label>Mean gap <input id="mean" type="range" min="0.5" max="6" step="0.5" value="2"><b id="meanv">2 h</b></label>
+          <button id="fault" class="warn" type="button">Break the probe</button>
+        </div>
+        <p id="qc" class="note">Probe working normally.</p>
+      </section>
+
+      <section class="card" aria-label="Age of each source">
+        <h2>How Old Is Each Source? <span class="pill sim">Simulated</span></h2>
+        <div id="ages"></div>
+        <div class="bar" style="margin-top:8px">
+          <label>Cloud cover <input id="cloud" type="range" min="0" max="100" value="40"><b id="cloudv">40%</b></label>
+          <button id="rs" type="button">Show resampled-grid view</button>
+        </div>
+        <p class="note">Illustrative staleness gate: weight retained as a source ages. Resampling forward-fills old satellite values as if current.</p>
+      </section>
+
+      <section class="card" aria-label="Forecast">
+        <h2>24-Hour Forecast <span class="pill sim">Toy rule, not the trained model</span></h2>
+        <div id="fc"></div>
+        <p class="note">Transparent heuristic demonstrating H4: uncertainty widens with staleness and is withheld if IoT data is &gt;48 h old.</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: PROJECT EXPLANATION ==================== -->

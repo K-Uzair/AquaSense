@@ -1,0 +1,173 @@
+  <!-- ==================== PAGE 1: HOME ==================== -->
+  <section id="page-home" class="page-panel active" aria-label="Home page">
+    <div class="hero-split">
+      <div class="hero-left">
+        <div>
+          <div class="hero-kicker">LIVE CONCEPT · EARTH OBSERVATION + IOT</div>
+          <h1 class="hero-title">AQUASENSE<br>FOR <span>RIVERS</span></h1>
+          <p class="hero-desc">Asynchronous fusion of river sensors, cloud-gapped satellites, and annual land use—preserving exact observation age instead of faking a uniform hourly grid.</p>
+          <div class="bar" style="margin-top:14px">
+            <button class="primary" type="button" data-nav="hw">Open 3D Hardware &amp; Readings</button>
+            <button type="button" style="background:#fff;color:#181a20;border-color:#c9c3b6" data-nav="project">Project Explanation</button>
+          </div>
+        </div>
+        <div>
+          <div class="hero-tags" role="group" aria-label="Project building blocks">
+            <button type="button" class="hero-tag" data-comp="iot" aria-pressed="false"><span class="dot"></span>IoT Buoy Node</button>
+            <button type="button" class="hero-tag" data-comp="s2" aria-pressed="false"><span class="dot"></span>Sentinel-2 NDTI</button>
+            <button type="button" class="hero-tag" data-comp="nlcd" aria-pressed="false"><span class="dot"></span>NLCD Context</button>
+            <button type="button" class="hero-tag" data-comp="conf" aria-pressed="false"><span class="dot"></span>Conformal AI</button>
+          </div>
+          <div class="hero-hint-line">Tap a tag: the globe reacts and the explainer opens below.</div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-meta-block">
+          <strong>Group</strong>
+          SY CS-F · VIT Pune
+          <strong>Data Streams</strong>
+          USGS gauges (15-min)<br>
+          Sentinel-2 (5–16d)<br>
+          NLCD Land Use (Annual)
+        </div>
+        <div class="hero-meta-block">
+          <strong>Core Principle</strong>
+          Timing is data<br>
+          Missing is information<br>
+          Never impute faults
+        </div>
+      </div>
+
+      <div class="hero-globe-layer">
+        <div id="earth-host" aria-label="Interactive 3D Earth globe with monitoring stations and orbital satellites"></div>
+      </div>
+      <div class="hero-caption" id="hero-caption" role="status"></div>
+      <div class="hero-globe-hint">Drag to rotate Earth · USGS stations (gold) &amp; Sentinel-2 orbital concept</div>
+    </div>
+
+    <div class="stat-strip" id="stat-strip">
+      <div class="stat"><b data-count="3">0</b><span>data streams at 3 different clocks</span></div>
+      <div class="stat"><b data-count="8">0</b><span>model configurations compared</span></div>
+      <div class="stat"><b data-count="5">0</b><span>pre-registered hypotheses (H1–H5)</span></div>
+      <div class="stat"><b data-count="9">0</b><span>pipeline stages, all built</span></div>
+      <div class="stat"><b data-count="17">0</b><span>automated tests incl. leakage</span></div>
+      <div class="stat"><b data-count="0">0</b><span>imputed values: faults are masked</span></div>
+    </div>
+
+    <!-- COMPONENT EXPLORER -->
+    <section class="card reveal" id="cx-section" aria-label="Component explorer">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Component explorer</div>
+          <h2>What exactly are IoT, Sentinel-2, NLCD and Conformal AI?</h2>
+          <p class="lead">Four building blocks, four different clocks. Pick one to see what it measures, how often it arrives, and the exact role it plays in the forecast.</p>
+        </div>
+      </div>
+      <div class="cx-tabs" role="tablist" aria-label="Components">
+        <button class="cx-tab" role="tab" data-comp="iot" aria-selected="true">IoT Buoy Node<small>every ~15 min · hours of dropouts</small></button>
+        <button class="cx-tab" role="tab" data-comp="s2" aria-selected="false">Sentinel-2 NDTI<small>every ~5 days · cloud-gapped</small></button>
+        <button class="cx-tab" role="tab" data-comp="nlcd" aria-selected="false">NLCD Context<small>once a year · static layer</small></button>
+        <button class="cx-tab" role="tab" data-comp="conf" aria-selected="false">Conformal AI<small>uncertainty you can trust</small></button>
+      </div>
+      <div class="cx-body">
+        <div>
+          <div class="cx-canvas-wrap"><canvas id="cx-cv" role="img" aria-label="Interactive illustration of the selected component"></canvas></div>
+          <div class="cx-controls" id="cx-controls"></div>
+          <p class="note" id="cx-caption"></p>
+        </div>
+        <div>
+          <h2 id="cx-title"></h2>
+          <p id="cx-summary"></p>
+          <dl class="cx-facts" id="cx-facts"></dl>
+          <div class="chip-row" id="cx-chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="card reveal">
+        <h2>Problem Statement</h2>
+        <p>River turbidity and contaminant spikes evolve across mismatched timescales: <strong>continuous IoT probes</strong> (with sensor dropouts), <strong>5–16 day satellite overpasses</strong> (frequently blocked by clouds), and <strong>annual land-use maps</strong> that barely change.</p>
+        <p>Existing pipelines force all sources onto one hourly table by forward-filling old satellite imagery. A 9-day-old pixel is treated identically to a 1-hour-old probe reading—erasing staleness and hiding uncertainty.</p>
+      </div>
+      <div class="card reveal">
+        <h2>Project Objectives</h2>
+        <ul style="padding-left:18px;margin:6px 0">
+          <li><strong>Native Timing (H1):</strong> Keep every observation at its real timestamp with its exact age.</li>
+          <li><strong>Honest Quality Control:</strong> Mask sensor flatlines and clouds without inventing fake values.</li>
+          <li><strong>Multi-Rate Fusion (H2–H3):</strong> Combine IoT, Sentinel-2, and NLCD with a learned staleness gate.</li>
+          <li><strong>Calibrated Uncertainty (H4–H5):</strong> Output 24-hour conformal intervals whose coverage holds when data grows stale and that generalize to unseen rivers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- WATER → BODY → DNA LAB -->
+    <section class="card reveal" id="lab" aria-label="Water to body to DNA">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Why water quality matters</div>
+          <h2>From river water to the human body to DNA</h2>
+          <p class="lead">Flip between healthy and contaminated water and watch what changes: organs on the left, the zoom cascade from cell down to the DNA double helix on the right. Educational illustration only.</p>
+        </div>
+        <div class="bar" style="gap:10px"><button id="narrate-btn" class="primary" type="button" aria-pressed="false">&#128266; Explain how it affects</button>
+        <button id="narrate-speed" class="speed-btn" type="button" aria-label="Narration speed 1x. Click to change speed." title="Narration speed: click to cycle 1x, 1.5x, 2x">&#9193; <span id="narrate-speed-val">1&times;</span></button>
+        <div class="seg" role="group" aria-label="Water quality">
+          <button type="button" class="good-w" data-water="good" aria-pressed="true"><span class="drop"></span>Healthy water</button>
+          <button type="button" class="bad-w" data-water="bad" aria-pressed="false"><span class="drop"></span>Contaminated water</button>
+        </div>
+        </div>
+      </div>
+      <div class="bar" style="margin-bottom:6px">
+        <span class="small muted">Contaminant scenario:</span>
+        <div class="stressor-grid" id="bio-stressors" aria-label="Water quality stressors" style="margin:0;flex:1"></div>
+      </div>
+      <div class="lab-grid">
+        <div class="lab-pane" id="body-pane">
+          <div class="lab-title">Human anatomy · live</div>
+          <div class="lab-top-right" id="body-layers">
+            <button class="layer-btn on" type="button" data-layer="skin">Body</button>
+            <button class="layer-btn on" type="button" data-layer="bones">Skeleton</button>
+            <button class="layer-btn on" type="button" data-layer="organs">Organs</button>
+            <button class="layer-btn on" type="button" data-layer="vessels">Blood flow</button>
+          </div>
+          <div id="body-host" style="position:absolute;inset:0"></div>
+          <div class="organ-tip" id="organ-tip"></div>
+          <div class="lab-hud">
+            <div class="vital"><b id="v-hr">72</b><small>Heart rate (sim)</small></div>
+            <div class="vital"><b id="v-ox">Low</b><small>Oxidative stress</small></div>
+            <div class="vital"><b id="v-water" class="water-state"><i style="background:#3aa7b8"></i>Safe</b><small>Water status</small></div>
+            <button class="layer-btn" id="body-spin" type="button">Pause rotation</button>
+          </div>
+        </div>
+        <div class="lab-pane" id="dna-pane">
+          <div class="lab-title">Zoom cascade · cell → DNA</div>
+          <div class="lab-top-right">
+            <button class="layer-btn on" id="dna-play" type="button">Auto zoom</button>
+          </div>
+          <div id="dna-host" style="position:absolute;inset:0"></div>
+          <div class="lab-hud" style="flex-direction:column;align-items:stretch;gap:8px">
+            <div class="lab-chip" id="dna-label"></div>
+            <div class="stage-rail" id="dna-rail"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card" style="background:var(--card2)" id="bio-detail"></div>
+        <div class="card" style="background:var(--card2)">
+          <h2>Water indicators: healthy vs stressed</h2>
+          <table class="param-table" id="param-table"></table>
+          <p class="note">Thresholds are illustrative demonstration values, not regulatory limits.</p>
+        </div>
+        <div class="card" style="background:var(--card2)" id="dna-detail"></div>
+      </div>
+    </section>
+
+    <div class="card reveal">
+      <h2>Why AquaSense Is Essential</h2>
+      <p><strong>Turbidity shields pathogens:</strong> Suspended sediment carries bacteria and disinfection byproducts past treatment filters.</p>
+      <p><strong>Stale data creates blind spots:</strong> Waiting days for grab samples or trusting unmasked week-old satellite pixels delays intake warnings. AquaSense tracks exact data age and widens forecast intervals honestly when streams degrade.</p>
+      <p class="note">Educational summary only; AquaSense is a research forecasting tool, not medical advice or drinking-water certification.</p>
+    </div>
+  </section>
+

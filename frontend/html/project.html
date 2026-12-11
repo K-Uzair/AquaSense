@@ -1,0 +1,98 @@
+  <!-- ==================== PAGE 3: PROJECT EXPLANATION ==================== -->
+  <section id="page-project" class="page-panel" aria-label="Project Explanation page">
+    <div class="card" style="margin-top:0">
+      <h2>How AquaSense Works: Step-by-Step</h2>
+      <p>AquaSense turns irregular multi-rate observations into explicit event tokens <code class="mono">(time, modality, variable, value, quality_flag, age_h)</code>, encodes each modality with its own neural branch, fuses them with continuous-time cross-attention weighted by a learned staleness gate, and outputs 10/50/90% quantiles for 24 hours ahead. Split conformal prediction then calibrates the interval on a later, purged calibration block so its coverage can be audited, including when the satellite view is stale.</p>
+      <p class="note">Two safeguards matter as much as the model: every fault is <strong>masked, never repaired</strong>, and every observation is withheld until it could realistically have been available (sensor telemetry ≈1 h, Sentinel-2 ≈3 days, NLCD ≈18 months after its reference date).</p>
+    </div>
+
+    <div class="card">
+      <div class="bar" style="justify-content:space-between">
+        <div>
+          <h2>9-Stage Architecture Pipeline</h2>
+          <p class="note">Click any stage to inspect inputs, outputs, leakage controls, the code that implements it, and what is verified by tests.</p>
+        </div>
+        <button id="arch-anim-btn" class="on" type="button">Pause flow animation</button>
+      </div>
+      <div class="arch-flow" id="arch-stages"></div>
+    </div>
+
+    <div class="card" id="arch-detail" aria-live="polite"></div>
+
+    <div class="card" id="results-anchor">
+      <div class="bar" style="justify-content:space-between">
+        <div>
+          <h2>Experimental Results &amp; Hypothesis Verification (H1–H5)</h2>
+          <p class="note">No fabricated numbers. Drop the <code class="mono">results.json</code> written by <code class="mono">python -m src.evaluate</code>.</p>
+        </div>
+        <div class="bar">
+          <label class="page-btn" style="margin:0;cursor:pointer">
+            Choose results.json
+            <input id="res-file" type="file" accept=".json,application/json" style="display:none">
+          </label>
+          <button id="res-sample" type="button" title="Loads a clearly-labelled synthetic smoke-test file to preview the layout">Preview layout (synthetic sample)</button>
+          <button id="res-clear" type="button" style="display:none">Clear loaded file</button>
+        </div>
+      </div>
+
+      <div id="res-drop" class="dropzone" style="margin-top:10px" tabindex="0">
+        <strong>Drop <code class="mono">results.json</code> here</strong> or use the file picker above.
+        <div id="res-meta" class="note" style="margin-top:4px">Status: <strong>Not evaluated</strong> (no <code class="mono">results.json</code> loaded).</div>
+      </div>
+      <p id="res-error" class="fault" style="display:none;margin-top:8px"></p>
+      <div id="res-banners"></div>
+
+      <div class="hyp-grid" id="hyp-grid" style="margin-top:14px"></div>
+      <div id="res-prov" style="margin-top:12px"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="bar" style="justify-content:space-between;margin-bottom:6px">
+          <h2 style="margin:0">Model Comparison (with 95% CI)</h2>
+          <select id="res-metric" aria-label="Metric to plot">
+            <option value="mae">MAE (lower is better)</option>
+            <option value="rmse">RMSE (lower is better)</option>
+            <option value="nse">NSE (higher is better)</option>
+          </select>
+        </div>
+        <div id="chart-cmp-wrap" class="not-eval">Not evaluated — load <code>results.json</code> to view benchmark bars.</div>
+      </div>
+      <div class="card">
+        <div class="bar" style="justify-content:space-between;margin-bottom:6px">
+          <h2 style="margin:0">Conformal Coverage vs. Satellite Age</h2>
+          <select id="res-cov-scope" aria-label="Evaluation scope for coverage">
+            <option value="eval">Evaluation set (see scope)</option>
+            <option value="in">In-distribution test (training rivers)</option>
+          </select>
+        </div>
+        <div id="chart-cov-wrap" class="not-eval">Not evaluated — load <code>results.json</code> to view stratum coverage.</div>
+      </div>
+      <div class="card">
+        <h2>Quantile Reliability Curve</h2>
+        <div id="chart-rel-wrap" class="not-eval">Not evaluated — load <code>results.json</code> to view calibration curve.</div>
+      </div>
+      <div class="card">
+        <h2>Ablations (MAE with 95% CI)</h2>
+        <div id="chart-abl-wrap" class="not-eval">Not evaluated — load <code>results.json</code> to view ablation results.</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Per-Site Performance</h2>
+        <div id="tbl-site-wrap" class="not-eval">Not evaluated</div>
+      </div>
+      <div class="card">
+        <h2>Parameters, Training Time &amp; Tuned Hyper-parameters</h2>
+        <div id="tbl-param-wrap" class="not-eval">Not evaluated</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Run the real pipeline</h2>
+      <p class="note">Everything is implemented; running it needs only network access to USGS and a Google Earth Engine project. Run in Colab (<code class="mono">notebooks/colab_run.ipynb</code>) or locally:</p>
+      <div id="run-cmds"></div>
+    </div>
+  </section>
+

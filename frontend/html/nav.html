@@ -1,0 +1,44 @@
+<main>
+  <header class="nav-shell">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">A</div>
+      <div>
+        <div class="brand-title">AQUASENSE</div>
+        <div class="small muted">Multi-Rate Water Quality Lab</div>
+      </div>
+    </div>
+
+    <nav class="pages-nav" aria-label="Primary pages">
+      <button class="page-btn" type="button" data-page="home" aria-current="page">Home</button>
+      <button class="page-btn" type="button" data-page="hw">Hardware &amp; Readings</button>
+      <button class="page-btn" type="button" data-page="comp">Components &amp; Stack</button>
+      <button class="page-btn" type="button" data-page="project">Project Explanation</button>
+      <button class="page-btn" type="button" data-page="about">About Us</button>
+    </nav>
+
+    <div class="bar">
+      <button id="demo-toggle" class="primary" type="button">Demo mode (3 min)</button>
+      <button id="theme-toggle" type="button">Surface: Dark</button>
+    </div>
+  </header>
+
+  <div class="honesty-strip">
+    <div class="badges">
+      <span class="badge">Simulated data — browser toy model</span>
+      <span class="badge research">Research forecasts only · Not for drinking-water safety or regulatory decisions</span>
+    </div>
+    <span class="small muted">Real metrics remain <strong>Not evaluated</strong> until a verified <code class="mono">results.json</code> is loaded.</span>
+  </div>
+
+  <section id="demo-bar" class="demo-bar" aria-live="polite" aria-label="Demo script">
+    <div style="max-width:72ch">
+      <div class="small muted"><strong id="demo-step-label">Step 1 of 6</strong> · 3-Minute Demo Script</div>
+      <div id="demo-step-text" style="font-weight:600;margin-top:2px"></div>
+    </div>
+    <div class="bar">
+      <button id="demo-prev" type="button">Prev</button>
+      <button id="demo-action" class="on" type="button">Trigger step action</button>
+      <button id="demo-next" type="button">Next</button>
+      <button id="demo-close" type="button">Exit demo</button>
+    </div>
+  </section>

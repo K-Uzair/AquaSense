@@ -1,0 +1,71 @@
+  <!-- ==================== PAGE: COMPONENTS & STACK ==================== -->
+  <section id="page-comp" class="page-panel" aria-label="Components and technology stack">
+    <div class="card" style="margin-top:0">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <div class="kicker">Everything this project is made of</div>
+          <h2>Components &amp; Technology Stack</h2>
+          <p class="lead">Hardware that senses the river, data sources that add context, the software that turns them into calibrated forecasts, and the code layout. Each item says <em>what it is</em> and <em>why it was chosen</em>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="circuit-card">
+      <div class="section-head" style="margin-bottom:10px">
+        <div>
+          <h2>Circuit diagram</h2>
+          <p class="note" style="margin:0">How the sensors, controller, display, relay loads and Wi-Fi module are wired together.</p>
+        </div>
+        <div class="seg gold" role="group" aria-label="Circuit view">
+          <button type="button" data-cview="2d" aria-pressed="true">2D schematic</button>
+          <button type="button" data-cview="3d" aria-pressed="false">&#9638; 3D view</button>
+        </div>
+      </div>
+      <div id="circ-2d" class="circ-paper">
+        <img id="circ-img" alt="Circuit schematic. A turbidity sensor and a dissolved oxygen sensor feed an Arduino Uno (ATmega328P). The Uno drives an I2C LCD display, a relay module that switches Load 1 (pump) and Load 2 (valve) from a power supply, and an ESP8266 Wi-Fi module that sends data to a cloud server for analytics and forecasting. A USB cable connects the Uno to a computer.">
+      </div>
+      <div id="circ-3d" class="circ-stage" hidden>
+        <div id="circ-host"></div>
+        <div class="circ-hud" role="group" aria-label="3D view controls">
+          <button type="button" class="hud-btn" id="circ-reset">Reset view</button>
+          <button type="button" class="hud-btn" id="circ-top">Top view</button>
+          <button type="button" class="hud-btn" id="circ-auto" aria-pressed="false">Auto-rotate</button>
+          <button type="button" class="hud-btn" id="circ-flow" aria-pressed="true">Data flow</button>
+          <button type="button" class="hud-btn" id="circ-lbl" aria-pressed="true">Labels</button>
+        </div>
+        <div class="circ-help">Drag to rotate &middot; scroll to zoom</div>
+      </div>
+      <p class="note" id="circ-fallback" hidden>The 3D view needs WebGL, which this browser could not start. The 2D schematic above shows the same circuit.</p>
+      <p class="note" id="model-params-note"></p>
+    </div>
+
+    <div class="card">
+      <div class="section-head" style="margin-bottom:0">
+        <div><h2>Hardware bill of materials</h2><p class="note" style="margin:0">Virtual build: no physical buoy exists. Every part below is modelled in the 3D lab.</p></div>
+      </div>
+      <div class="filter-row" id="hw-filter" role="group" aria-label="Filter parts"></div>
+      <div class="comp-grid" id="hw-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Data sources &amp; variables</h2>
+      <div style="overflow-x:auto"><table class="data-tbl" id="data-table"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Software stack</h2>
+      <div class="comp-grid" id="sw-grid"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Repository map</h2>
+        <div class="tree" id="repo-tree"></div>
+      </div>
+      <div class="card">
+        <h2>Design decisions worth knowing</h2>
+        <ul style="padding-left:18px;margin:6px 0;font-size:.9rem" id="decisions"></ul>
+      </div>
+    </div>
+  </section>
+

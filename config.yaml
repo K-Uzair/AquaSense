@@ -1,0 +1,69 @@
+project:
+  name: AquaSense
+  data_version: "2026-12-v2"
+  target_variable: "turbidity"
+  target_param_cd: "63680"
+  horizon_h: 24
+  lookback_h: 168
+  satellite_max_age_h: 720
+  iot_stale_withhold_h: 48          # origins whose newest turbidity reading is older than this are skipped
+  nominal_coverages: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+  primary_interval_level: 0.80
+  origin_freq_h: 6                   # one forecast origin every 6 h
+
+data:
+  source: waterdata                  # waterdata (new USGS API, auto-falls back to legacy) | nwis (legacy only)
+  earth_engine_project: ""           # Google Cloud project for Earth Engine (or set env EE_PROJECT)
+  require_satellite: false           # true -> abort instead of running IoT-only when Sentinel-2 is missing
+  require_land_use: false
+  # An observation is withheld until timestamp + latency <= forecast origin (realistic availability).
+  latency_h:
+    iot: 1.0                         # telemetry + provisional-data delay
+    satellite: 72.0                  # Sentinel-2 L2A processing / ingestion lag (conservative)
+    land_use: 13140.0                # NLCD 2021 was published ~Jan 2023 (July-2021 stamp + 18 months)
+  token_budget:
+    max_tokens: 192
+    land_use: 8
+    satellite: 24
+    recent_keep: 12                  # newest readings per IoT variable kept at full native resolution
+  target_transform: log1p            # models learn log1p(turbidity); all metrics reported in raw units
+
+sites:
+  train:
+    - "01463500"  # Delaware River at Trenton NJ
+    - "01646500"  # Potomac River near Wash DC Little Falls
+  test_unseen:
+    - "14211720"  # Willamette River at Portland OR
+
+splits:
+  train_start: "2022-01-01T00:00:00Z"
+  train_end: "2023-06-30T23:00:00Z"
+  purge_gap_h: 48
+  cal_start: "2023-07-03T00:00:00Z"
+  cal_end: "2023-12-31T23:00:00Z"
+  test_start: "2024-01-03T00:00:00Z"
+  test_end: "2024-09-30T23:00:00Z"
+
+training:
+  seeds: [0, 1, 2]
+  epochs: 25
+  batch_size: 64
+  lr: 0.001
+  d_model: 64
+  n_heads: 4
+  n_bootstrap: 400
+  bootstrap_block_h: 24              # block length, in samples (24 samples = 6 days at 6 h spacing)
+  tuning_trials: 4                   # identical random-search budget for LightGBM, GRU and AquaSense variants
+  tuning_epoch_fraction: 0.4         # fraction of `epochs` used per tuning trial
+
+evaluation:
+  seasonal_lag_h: 168                # Seasonal Naive: same hour, previous week (24 h would equal Persistence)
+  hypothesis_tolerance_cov: 0.05     # H4 equivalence margin around nominal coverage
+  min_stale_samples: 30              # minimum stale-satellite samples needed to evaluate H4
+  min_modality_fraction: 0.05        # H2/H3 need the modality present in >= 5 % of eval samples
+
+paths:
+  raw_dir: "data/raw"
+  cache_dir: "data/cache"
+  artifacts_dir: "artifacts"
+  results_json: "results.json"
